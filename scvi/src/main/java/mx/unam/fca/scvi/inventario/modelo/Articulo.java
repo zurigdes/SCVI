@@ -15,7 +15,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -80,11 +79,11 @@ public class Articulo {
     @Column(nullable = false)
     private Integer existenciasMaximas;
 
-    @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal precio;
+    @Column(nullable = false, columnDefinition = "DECIMAL(12,2)")
+    private Double precio;
 
-    @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal costo;
+    @Column(nullable = false, columnDefinition = "DECIMAL(12,2)")
+    private Double costo;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 15)

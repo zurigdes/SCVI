@@ -1,6 +1,7 @@
 package mx.unam.fca.scvi.inventario.servicio;
 
 import mx.unam.fca.scvi.inventario.modelo.Articulo;
+import mx.unam.fca.scvi.inventario.modelo.ArticuloRespuestaDto;
 import mx.unam.fca.scvi.inventario.modelo.ArticuloSolicitudDto;
 import mx.unam.fca.scvi.inventario.modelo.TipoArticulo;
 import mx.unam.fca.scvi.inventario.repositorio.IArticuloRepositorio;
@@ -10,7 +11,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -46,7 +46,7 @@ class ArticuloServicioTest {
                 .nombre("Leche entera").codigoBarras("7501000000001").marca("Lala")
                 .proveedor("Distribuidora Norte").unidadMedida("litro")
                 .existencias(10).existenciasMinimas(5).existenciasMaximas(50)
-                .precio(new BigDecimal("28.50")).costo(new BigDecimal("21.00"))
+                .precio(28.50).costo(21.00)
                 .tipo(tipo).fechaCaducidad(fechaCaducidad)
                 .build();
     }
@@ -61,7 +61,7 @@ class ArticuloServicioTest {
             return articulo;
         });
 
-        Articulo resultado = articuloServicio.registrarArticulo(
+        ArticuloRespuestaDto resultado = articuloServicio.registrarArticulo(
                 crearSolicitud(TipoArticulo.PERECEDERO, caducidad));
 
         assertEquals(1L, resultado.getArticuloId());
@@ -83,7 +83,7 @@ class ArticuloServicioTest {
         when(articuloRepositorio.existsByCodigoBarras(any())).thenReturn(false);
         when(articuloRepositorio.save(any(Articulo.class))).thenAnswer(invocacion -> invocacion.getArgument(0));
 
-        Articulo resultado = articuloServicio.registrarArticulo(
+        ArticuloRespuestaDto resultado = articuloServicio.registrarArticulo(
                 crearSolicitud(TipoArticulo.NO_PERECEDERO, LocalDate.of(2026, 12, 31)));
 
         assertNull(resultado.getFechaCaducidad());
