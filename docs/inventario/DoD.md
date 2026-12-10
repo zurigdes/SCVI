@@ -1,51 +1,29 @@
-# Definition of Done (DoD) - Equipo de Inventario
+# Definition of Done (DoD) - Subsistema de Inventario
 
-**Sistema de Compra, Venta e Inventario (SCVI)**
 **Equipo:** González de Santiago Zurisadai (Scrum Master), Islas López Isis Jezabel, González Saucedo Oscar
-**Versión:** 2.0 | **Fecha:** 10 de diciembre de 2026
+**Versión:** 2.0 | **Fecha:** 10-12-2026
 
-Esta DoD aplica a cada historia de usuario (HU) del módulo de Inventario. Se basa en la DoD propuesta en la
-Unidad 1 del curso y en las reglas de `CONVENCIONES.md`. Si una HU no cumple todos los puntos, **no está
-terminada** y no se cuenta en el sprint.
+Una historia de usuario (HU) está **terminada** solo si cumple los siete puntos. Si le falta uno, no cuenta para
+el sprint. Los puntos 1 a 7 son los de la Unidad 1 del curso (sección 1.4.8); debajo de cada uno anotamos cómo lo
+revisamos en Inventario.
 
-## Lista de verificación
+| # | Criterio | Cómo lo revisamos |
+|---|---|---|
+| 1 | El código compila con `./mvnw clean verify` sin errores ni advertencias nuevas. | GitHub Actions corre el comando en cada PR hacia `main`. |
+| 2 | Existe al menos una prueba automatizada por criterio de aceptación, y todas pasan. | Cada criterio Dado/Cuando/Entonces de la HU tiene su prueba (JUnit 5, y Mockito cuando hay dependencias). La prueba se escribe con las tres partes `// Dado`, `// Cuando`, `// Entonces` (patrón AAA, Unidad 3). |
+| 3 | El código sigue las convenciones de Java y Spring acordadas. | `CONVENCIONES.md`: nombres en español, Javadoc con `@author`, inyección por constructor, excepciones propias del módulo y reglas de bitácora. |
+| 4 | Lo revisó al menos una persona distinta de quien lo escribió. | PR aprobado por otro integrante del equipo antes de integrarlo. |
+| 5 | La HU está en **Terminado** en Taiga y tiene sus commits vinculados. | Los commits llevan el id de la HU, por ejemplo `feat(inventario): INV-05 baja lógica de artículo`, y la tarjeta enlaza el PR. |
+| 6 | La documentación mínima está actualizada. | README y, si cambió la API, la tabla de endpoints. Si cambió la BD, un script nuevo y numerado en `scvi/sql/`. |
+| 7 | No queda código comentado en la rama principal. | Se revisa en el PR. |
 
-### 1. Código
-- [ ] La HU se trabajó en su propia rama: `feature/INV-XX-descripcion-corta` (sección 16 de CONVENCIONES.md).
-- [ ] Los commits siguen Conventional Commits e incluyen el id de la HU. Ejemplo: `feat(inventario): INV-05 dar de baja un artículo`.
-- [ ] El proyecto compila con `./mvnw clean verify` sin errores.
-- [ ] Se respetan las convenciones del grupo: nombres en español, inyección por constructor, paquetes del subsistema.
-- [ ] No queda código comentado, `System.out.println` ni credenciales en el código.
-- [ ] No se modificó ningún archivo de Compras ni de Ventas.
+## Acuerdos del equipo para cumplirla
 
-### 2. Pruebas
-- [ ] Existe **al menos una prueba automatizada por HU** (JUnit 5; Mockito si hay dependencias que simular).
-- [ ] Si la HU tiene varios criterios de aceptación, se prueba como mínimo el caso exitoso y un caso de error.
-- [ ] Todas las pruebas pasan en local y en GitHub Actions.
-- [ ] El nombre de cada prueba describe el comportamiento esperado, por ejemplo `darDeBaja_articuloInexistente_lanzaExcepcion`.
+- Cada HU se trabaja en su propia rama `feature/INV-XX-descripcion` que sale de `main` y vuelve por PR (GitHub Flow).
+- Si se reutiliza código de otra persona se conserva su `@author` y se agrega el propio.
+- No se modifica código de Compras ni de Ventas. Si una HU necesita algo de ellos, se acuerda primero entre equipos.
 
-### 3. Manejo de errores
-- [ ] Las reglas de negocio que fallan lanzan una excepción propia del módulo (no `RuntimeException` genérica).
-- [ ] El manejador de excepciones del módulo convierte cada excepción en un código HTTP claro (400, 404 o 409) sin mostrar el stack trace.
-- [ ] La bitácora (Log4j 2) usa parámetros `{}` y no registra datos sensibles.
-
-### 4. Documentación
-- [ ] Las clases y métodos públicos nuevos tienen Javadoc con `@author`.
-- [ ] Si se reutiliza código de otra persona, se conserva su `@author` y se agrega el propio.
-- [ ] Si cambió la API, se actualizó la tabla de endpoints en el README.
-- [ ] Si cambió la base de datos, se agregó un script numerado en `scvi/sql/` y se anotó en el README.
-
-### 5. Revisión e integración
-- [ ] Se abrió un pull request que menciona la HU, y lo aprobó al menos un compañero distinto del autor.
-- [ ] La HU está en **Terminado** en Taiga y la tarjeta de Trello está en **Hecho**, con el enlace al PR.
-
-## Qué cambió respecto a la versión anterior
-
-Se agregaron cuatro puntos que no estaban por escrito: una rama por HU, al menos una prueba por HU, excepciones
-propias del módulo y la revisión por PR antes de integrar. La idea es evitar historias "casi listas" sin pruebas
-ni documentación.
-
-## Firmas del equipo
+## Firmas
 
 | Integrante | Firma | Fecha |
 |---|---|---|
